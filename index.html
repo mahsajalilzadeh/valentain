@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>ولنتاین ما 💘</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #ff9a9e 0, #fecfef 30%, #fbc2eb 60%, #a18cd1 100%);
+            color: #2d0b24;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.35;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.7) 0, transparent 55%),
+                radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.5) 0, transparent 55%),
+                radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.4) 0, transparent 55%);
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: min(420px, 92vw);
+            padding: 2.2rem 2.4rem 2.1rem;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 22px 60px rgba(0, 0, 0, 0.18),
+                0 0 0 1px rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(255, 0, 102, 0.18) 0, transparent 55%),
+                radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.35) 0, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.25) 0, transparent 50%);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .sticker {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 0.6rem;
+            animation: float 2.8s ease-in-out infinite;
+        }
+
+        .question {
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 1.4rem;
+            font-weight: 600;
+        }
+
+        .question span.highlight {
+            color: #e11d48;
+            font-weight: 800;
+        }
+
+        .sub-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 1.6rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-bottom: 1.4rem;
+            position: relative;
+        }
+
+        button {
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition:
+                transform 0.18s ease,
+                box-shadow 0.18s ease,
+                background 0.18s ease,
+                color 0.18s ease;
+            white-space: nowrap;
+        }
+
+        #yes-btn {
+            background: linear-gradient(135deg, #ec4899, #fb7185);
+            color: white;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.45);
+            font-weight: 600;
+            min-width: 88px;
+        }
+
+        #yes-btn:hover {
+            transform: translateY(-1px) scale(1.03);
+            box-shadow: 0 16px 35px rgba(236, 72, 153, 0.55);
+        }
+
+        #no-btn {
+            background: white;
+            color: #4b5563;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            box-shadow: 0 4px 14px rgba(148, 163, 184, 0.35);
+            min-width: 72px;
+            position: relative;
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .gift-list {
+            margin-top: 0.9rem;
+            padding: 0.9rem 1rem 0.4rem;
+            border-radius: 18px;
+            background: rgba(254, 242, 242, 0.9);
+            border: 1px dashed rgba(248, 113, 113, 0.6);
+            transform-origin: top;
+            transform: scaleY(0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                opacity 0.22s ease-out,
+                transform 0.22s ease-out,
+                max-height 0.22s ease-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .gift-list.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scaleY(1);
+            max-height: 400px;
+        }
+
+        .gift-list-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            color: #b91c1c;
+        }
+
+        .gift-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        .gift-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            padding: 0.4rem;
+            box-shadow: 0 6px 16px rgba(248, 113, 113, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .gift-img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+
+        .gift-caption {
+            margin-top: 0.3rem;
+            font-size: 0.8rem;
+            color: #4b5563;
+            text-align: center;
+        }
+
+        .screen {
+            transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .time-box {
+            background: rgba(248, 250, 252, 0.9);
+            border-radius: 14px;
+            padding: 0.5rem 0.75rem;
+            min-width: 60px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+        }
+
+        .time-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e11d48;
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .countdown-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 0.4rem;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                padding: 1.8rem 1.6rem 1.7rem;
+            }
+            .question {
+                font-size: 1.02rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="card">
+        <!-- صفحه اول: شمارش معکوس ولنتاین -->
+        <div id="screen-1" class="screen">
+            <div class="sticker">❤️⏰</div>
+            <div class="question">
+               عزیزم برنامه ریزی ها تو کردی برا  <span class="highlight">ولنتاین</span>؟ 🙂
+            </div>
+            <!-- <div class="sub-text">
+                ببین تا روز خاصمون چقدر مونده که از الان برای کادوم برنامه‌ریزی کنی 😏
+            </div> -->
+
+            <div class="countdown">
+                <div class="time-box">
+                    <div id="days" class="time-value">00</div>
+                    <div class="time-label">روز</div>
+                </div>
+                <div class="time-box">
+                    <div id="hours" class="time-value">00</div>
+                    <div class="time-label">ساعت</div>
+                </div>
+                <div class="time-box">
+                    <div id="minutes" class="time-value">00</div>
+                    <div class="time-label">دقیقه</div>
+                </div>
+                <div class="time-box">
+                    <div id="seconds" class="time-value">00</div>
+                    <div class="time-label">ثانیه</div>
+                </div>
+            </div>
+
+            <div class="countdown-note">
+                میدونم که نکردی ... !🥺
+                <br>پس واستا</br>
+            </div>
+        </div>
+
+        <!-- صفحه دوم: کمک برای انتخاب هدیه -->
+        <div id="screen-2" class="screen hidden">
+            <div class="sticker">✨</div>
+            <div class="question">
+                عیب نداره خانومت کمکت میکنه 😇
+            </div>
+            <!-- <div class="sub-text">
+                قول میدم سختش نکنم، فقط چندتا ایده کوچولو برای خوشحال کردن منِ عاشقت 💌
+            </div> -->
+            <div class="buttons">
+                <button id="yes-btn">هر چی خانومم بگه میخرم</button>
+                <button id="no-btn">ولن چه تاینی</button>
+            </div>
+            <!-- <div class="hint">
+                مطمئنی به کمک نیاز نداری؟! دکمه «نه» یه کم فراریه 😏
+            </div> -->
+
+            <div id="gift-list" class="gift-list">
+                <div class="gift-list-title">بفرما 🥰</div>
+                <!-- اینجا آدرس عکس‌های خودت رو بذار -->
+                <div class="gift-gallery">
+                    <div class="gift-item">
+                        <img class="gift-img" src="photo_2026-02-12_20-49-41.jpg" alt="کادوی ۱" />
+                        <!-- <div class="gift-caption">ایده شماره ۱</div> -->
+                    </div>
+                    <div class="gift-item">
+                        <img class="gift-img" src="photo_2026-02-12_20-49-58.jpg" alt="کادوی ۲" />
+                        <!-- <div class="gift-caption">ایده شماره ۲</div> -->
+                    </div>
+                    <div class="gift-item">
+                        <img class="gift-img" src="Libre Intense - YvesSaintLaurent.jpg" alt="کادوی ۳" />
+                        <!-- <div class="gift-caption">ایده شماره ۳</div> -->
+                    </div>
+                    <div class="gift-item">
+                        <img class="gift-img" src="Get it now !.jpg" alt="کادوی ۴" />
+                        <!-- <div class="gift-caption">ایده شماره ۴</div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // شمارش معکوس تا نزدیک‌ترین ولنتاین
+        function getNextValentine() {
+            const now = new Date();
+            let year = now.getFullYear();
+            let target = new Date(year, 1, 14, 0, 0, 0, 0); // 14 فوریه
+            if (target < now) {
+                target = new Date(year + 1, 1, 14, 0, 0, 0, 0);
+            }
+            return target;
+        }
+
+        const targetDate = getNextValentine();
+
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                daysEl.textContent = "00";
+                hoursEl.textContent = "00";
+                minutesEl.textContent = "00";
+                secondsEl.textContent = "00";
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / (3600 * 24));
+            const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            daysEl.textContent = String(days).padStart(2, "0");
+            hoursEl.textContent = String(hours).padStart(2, "0");
+            minutesEl.textContent = String(minutes).padStart(2, "0");
+            secondsEl.textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // تعویض خودکار صفحه بعد از ۵ ثانیه
+        const screen1 = document.getElementById("screen-1");
+        const screen2 = document.getElementById("screen-2");
+
+        setTimeout(() => {
+            screen1.classList.add("hidden");
+            screen2.classList.remove("hidden");
+        }, 9000);
+
+        // منطق دکمه‌ها در صفحه دوم
+        const yesBtn = document.getElementById("yes-btn");
+        const noBtn = document.getElementById("no-btn");
+        const giftList = document.getElementById("gift-list");
+        const buttonsContainer = document.querySelector("#screen-2 .buttons");
+
+        function moveNoButton() {
+            const maxX = buttonsContainer.clientWidth - noBtn.offsetWidth;
+            const maxY = 40;
+
+            const randomX = Math.random() * maxX - maxX / 2;
+            const randomY = (Math.random() - 0.5) * maxY;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        noBtn.addEventListener("mouseenter", () => {
+            moveNoButton();
+        });
+
+        noBtn.addEventListener("click", (event) => {
+            event.preventDefault();
+            moveNoButton();
+        });
+
+        yesBtn.addEventListener("click", () => {
+            giftList.classList.add("visible");
+            yesBtn.textContent = " اوللیییی😍";
+        });
+    </script>
+</body>
+</html>
+
